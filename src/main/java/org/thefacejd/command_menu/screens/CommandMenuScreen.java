@@ -1,7 +1,7 @@
 package org.thefacejd.command_menu.screens;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -139,7 +139,7 @@ public class CommandMenuScreen extends Screen {
 
 
     @Override
-    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
         int centerX = this.width / 2;
         int centerY = this.height / 2;
         int panelX = centerX - PANEL_WIDTH / 2;
@@ -150,9 +150,9 @@ public class CommandMenuScreen extends Screen {
         int titleWidth = this.font.width(this.title);
         int titleX = panelX + (PANEL_WIDTH - titleWidth) / 2;
         int titleY = panelY + (HEADER_HEIGHT - font.lineHeight) / 2 + 6;
-        guiGraphics.drawString(this.font, this.title, titleX, titleY, 0xFFFFFFFF, false);
+        guiGraphics.text(this.font, this.title, titleX, titleY, 0xFFFFFFFF, false);
 
-        super.render(guiGraphics, mouseX, mouseY, delta);
+        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
 
         int total = Math.min(
                 ConfigManager.config.menuItems.size(),
@@ -195,7 +195,7 @@ public class CommandMenuScreen extends Screen {
                 int buttonX = rowStartX + col * (BUTTON_SIZE + BUTTON_SPACING);
                 int iconX = buttonX + (BUTTON_SIZE - BUTTON_ICON_SIZE) / 2;
                 int iconY = buttonY + (BUTTON_SIZE - BUTTON_ICON_SIZE) / 2;
-                guiGraphics.renderItem(stack, iconX, iconY);
+                guiGraphics.item(stack, iconX, iconY);
             }
         }
 

@@ -1,7 +1,7 @@
 package org.thefacejd.command_menu.screens;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.MultiLineEditBox;
@@ -243,8 +243,8 @@ public class SettingsMenuScreen extends Screen {
     }
 
     @Override
-    public void render(
-            @NotNull GuiGraphics guiGraphics,
+    public void extractRenderState(
+            @NotNull GuiGraphicsExtractor guiGraphics,
             int mouseX,
             int mouseY,
             float delta
@@ -257,7 +257,7 @@ public class SettingsMenuScreen extends Screen {
         int titleWidth = font.width(title);
         int titleX = panelX + (panelWidth - titleWidth) / 2;
         int titleY = panelY + TEX_PAD_Y;
-        guiGraphics.drawString(font, title, titleX, titleY, 0xFFFFFFFF, false);
+        guiGraphics.text(font, title, titleX, titleY, 0xFFFFFFFF, false);
 
         int labelY = panelY + HEADER_HEIGHT + 15;
 
@@ -265,11 +265,11 @@ public class SettingsMenuScreen extends Screen {
         Component iconLabel = Component.translatable("command_menu.field.icon.label");
         Component cmdLabel = Component.translatable("command_menu.field.command.label");
 
-        guiGraphics.drawString(font, nameLabel, nameX, labelY, 0xFFFFFFDD, false);
-        guiGraphics.drawString(font, cmdLabel, cmdX, labelY, 0xFFFFFFDD, false);
-        guiGraphics.drawString(font, iconLabel, iconX, labelY, 0xFFFFFFDD, false);
+        guiGraphics.text(font, nameLabel, nameX, labelY, 0xFFFFFFDD, false);
+        guiGraphics.text(font, cmdLabel, cmdX, labelY, 0xFFFFFFDD, false);
+        guiGraphics.text(font, iconLabel, iconX, labelY, 0xFFFFFFDD, false);
 
-        super.render(guiGraphics, mouseX, mouseY, delta);
+        super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
     }
 
     private void moveCommand(int localIndex, int delta) {
@@ -396,10 +396,9 @@ public class SettingsMenuScreen extends Screen {
     private void addNewCommand() {
         if (ConfigManager.config.menuItems.size() >= Command_menu.MAX_COMMANDS) {
             if (minecraft.player != null) {
-                minecraft.player.displayClientMessage(
+                minecraft.player.sendSystemMessage(
                         Component.translatable("command_menu.error.commandLimit", Command_menu.MAX_COMMANDS)
-                                .withStyle(ChatFormatting.RED),
-                        false
+                                .withStyle(ChatFormatting.RED)
                 );
             }
             return;
