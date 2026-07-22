@@ -75,7 +75,7 @@ public class CommandMenuScreen extends Screen {
 
         addRenderableWidget(
                 Button.builder(Component.empty(),
-                                b -> minecraft.setScreen(new SettingsMenuScreen()))
+                                b -> minecraft.gui.setScreen(new SettingsMenuScreen()))
                         .bounds(
                                 settingsBtnX,
                                 settingsBtnY,

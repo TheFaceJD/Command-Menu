@@ -31,13 +31,13 @@ public class KeyInputHandler {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new CommandMenuScreen());
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new CommandMenuScreen());
                 }
             }
             while (OPEN_SETTINGS_MENU.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new SettingsMenuScreen());
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new SettingsMenuScreen());
                 }
             }
         });

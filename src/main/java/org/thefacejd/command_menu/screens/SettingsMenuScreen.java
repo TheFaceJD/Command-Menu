@@ -108,7 +108,7 @@ public class SettingsMenuScreen extends Screen {
 
         addRenderableWidget(
                 Button.builder(Component.translatable("command_menu.button.back"),
-                                b -> minecraft.setScreen(new CommandMenuScreen()))
+                                b -> minecraft.gui.setScreen(new CommandMenuScreen()))
                         .bounds(innerX, btnY, 80, 20)
                         .build()
         );
@@ -324,7 +324,7 @@ public class SettingsMenuScreen extends Screen {
 
         ConfigManager.config.menuItems = new ArrayList<>(original);
         ConfigManager.save();
-        minecraft.setScreen(new CommandMenuScreen());
+        minecraft.gui.setScreen(new CommandMenuScreen());
     }
 
     private String validateName(String name, int index) {
@@ -425,12 +425,12 @@ public class SettingsMenuScreen extends Screen {
                 Component.translatable("command_menu.screen.deleteCommand.label", item.name(), command);
 
 
-        minecraft.setScreen(new ConfirmScreen(
+        minecraft.gui.setScreen(new ConfirmScreen(
                 result -> {
                     if (result) {
                         deleteCommand(index);
                     } else {
-                        minecraft.setScreen(this);
+                        minecraft.gui.setScreen(this);
                     }
                 },
                 Component.translatable("command_menu.screen.deleteCommand.title"),
@@ -448,7 +448,7 @@ public class SettingsMenuScreen extends Screen {
         int maxPage = Math.max(0, (list.size() - 1) / pageSize);
         currentPage = Math.min(currentPage, maxPage);
 
-        minecraft.setScreen(this);
+        minecraft.gui.setScreen(this);
         init();
     }
 }
